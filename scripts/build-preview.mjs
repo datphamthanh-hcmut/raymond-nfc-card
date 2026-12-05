@@ -2,8 +2,7 @@ import fs from 'node:fs';
 import { renderContact, bindContact } from '../lib/contact-ui.mjs';
 const source=fs.readFileSync('app/data/profile.ts','utf8');
 const value=k=>source.match(new RegExp('\\b'+k+': "([^"]*)"'))?.[1]||'';
-const line=fs.readFileSync('.env.local','utf8').split('\n').find(s=>s.startsWith('CARD_DATA='));
-const privateData=JSON.parse(line.slice('CARD_DATA='.length));
+const privateData=JSON.parse(fs.readFileSync('app/data/contact-details.json','utf8'));
 const config=Object.fromEntries(['name','nickname','title','company','phoneHref','zalo','whatsapp','linkedin','facebook','portfolio','avatar','avatarPosition'].map(k=>[k,value(k)]));
 config.phone=value('phoneCard');config.avatar='public'+config.avatar;
 config.emails=[{label:'Work email',address:value('email')},...privateData.emails];config.payments=privateData.payments.map(p=>({...p,qrImage:p.qrImage?'public'+p.qrImage:undefined}));config.vcf='Raymond-Pham.vcf';
@@ -13,4 +12,4 @@ fs.writeFileSync('preview.html','<!doctype html><html lang="en"><meta charset="u
 let lines=['BEGIN:VCARD','VERSION:3.0','N:Pham;Raymond;;;','FN:Raymond Pham','NICKNAME:Raymond','ORG:Colgate-Palmolive','TITLE:Data Analytics Engineer','TEL;TYPE=CELL,VOICE:+84382906901',...config.emails.map(e=>'EMAIL;TYPE=INTERNET:'+e.address)];
 for(const [i,k] of ['zalo','whatsapp','facebook','linkedin','portfolio'].entries())lines.push('item'+(i+1)+'.URL:'+config[k],'item'+(i+1)+'.X-ABLabel:'+k);
 lines.push('END:VCARD');fs.writeFileSync('Raymond-Pham.vcf',lines.join('\r\n')+'\r\n');
-console.log('Built preview and saved-contact file from configured profile and private data.');
+console.log('Built preview and saved-contact file from repository contact details.');

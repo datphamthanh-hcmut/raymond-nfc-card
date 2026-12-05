@@ -1,0 +1,38 @@
+{
+  "birthday": "",
+  "zalo": {
+    "url": "https://zalo.me/0382906901",
+    "qrPayload": "https://zalo.me/0382906901"
+  },
+  "whatsapp": "https://wa.me/84382906901?s=p",
+  "emails": [
+    {
+      "label": "University email",
+      "address": "dat.phamthanh@hcmut.edu.vn",
+      "logo": "hcmut",
+      "vcardType": "INTERNET"
+    }
+  ],
+  "payments": [
+    {
+      "key": "tcb",
+      "name": "Techcombank",
+      "holder": "PHAM THANH DAT",
+      "number": "19074521554015",
+      "bank": "Techcombank",
+      "bankLabel": "Ngân hàng",
+      "qrPayload": "",
+      "qrImage": "/assets/payments/techcombank.png"
+    },
+    {
+      "key": "momo",
+      "name": "MoMo",
+      "holder": "PHAM THANH DAT",
+      "number": "PSP2607418500000227",
+      "bank": "MoMo",
+      "bankLabel": "Ví điện tử",
+      "qrPayload": "",
+      "qrImage": "/assets/payments/momo.png"
+    }
+  ]
+}

@@ -1,85 +1,46 @@
 # Raymond Pham · NFC Contact Card
 
-Mobile-first contact card for **Raymond Pham — Data Analytics Engineer**. Customized from [vutranquangminh/vutranquangminh](https://github.com/vutranquangminh/vutranquangminh).
+Mobile-first contact card for Raymond Pham — Data Analytics Engineer. Customized from [vutranquangminh/vutranquangminh](https://github.com/vutranquangminh/vutranquangminh).
 
-The root URL opens `/card`. Portfolio, LinkedIn, phone, chat links and email are directly accessible. Save contact downloads a vCard with the job title and both emails. Techcombank and MoMo QR images open in dialogs under the expanded Payment details section.
+## Run
 
-## 1. Run locally
-
-Use **Node.js 22** (version specified in `.nvmrc` and `package.json`).
+Use Node.js 22, then:
 
 ```bash
-nvm use
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. The ZIP includes `.env.local` with your current card data. It is ignored by Git and excluded from Vercel uploads.
+Open http://localhost:3000. The root redirects to `/card`.
 
-If starting from a fresh GitHub clone, copy `.env.example` to `.env.local` and fill in CARD_DATA. Without CARD_DATA, the public contact fields still work; the extra email and payment accounts are omitted.
+## Deploy
 
-## 2. Push to your own GitHub repository
+Import this GitHub repository into Vercel as a Next.js project. No CARD_DATA variable is required: email and payment details are included in `app/data/contact-details.json` at the owner's request. Deploy with Node.js 22 and `npm run build`.
 
-Create an **empty repository** on GitHub. Then open a terminal in this extracted folder and run:
+Optionally set NEXT_PUBLIC_SITE_URL to the final site address for absolute metadata links. The external Portfolio button goes to https://raymondpham.vercel.app/.
 
-```bash
-git init -b main
-git add .
-git commit -m "Create Raymond Pham NFC contact card"
-git remote add origin https://github.com/YOUR_USERNAME/raymond-nfc-card.git
-git push -u origin main
-```
-
-Replace `YOUR_USERNAME` and the repository name with your own. The ZIP contains no `.git` history or remote configuration, so it cannot push changes to the original author's repository.
-
-## 3. Deploy on Vercel
-
-1. Import your new GitHub repository into Vercel.
-2. Framework: **Next.js**. Node.js: **22.x**. Build command: `npm run build`.
-3. Add `CARD_DATA` as an environment variable. Copy the JSON after `CARD_DATA=` from your included `.env.local`; paste only the JSON, not the variable name.
-4. Add `NEXT_PUBLIC_SITE_URL` with the final HTTPS address of this NFC card, such as `https://YOUR_CARD_PROJECT.vercel.app`.
-5. Deploy. If you add or change the domain/environment variables after the first deployment, redeploy.
-
-Your existing external portfolio at https://raymondpham.vercel.app/ is linked from the card. Use a separate Vercel project for this card if you want to keep the existing portfolio deployment.
-
-## 4. Write the NFC card
-
-In NFC Tools, choose **Write → Add a record → URL**, enter your final HTTPS address ending in `/card`, then write to the NFC tag. Compatible phones show a notification which opens the contact screen. The recipient does not need an app.
-
-## Edit content
+## Edit
 
 | Content | File |
 | --- | --- |
-| Public identity, job title and links | `app/data/profile.ts` |
-| Extra email and payment details | `.env.local` locally; `CARD_DATA` on Vercel |
-| Contact layout and interactions | `lib/contact-ui.mjs` |
-| Mobile styles and animation | `app/components/contact/contact.css` |
-| Portrait | `public/assets/avatar.jpg` |
-| Payment QR images | `public/assets/payments/` |
-| vCard generation | `lib/vcard.ts` |
+| Name, title, links, work email, avatar | `app/data/profile.ts` |
+| University email, payment accounts, QR image paths | `app/data/contact-details.json` |
+| Layout and interactions | `lib/contact-ui.mjs` |
+| Styling and motion | `app/components/contact/contact.css` |
+| Avatar and QR files | `public/assets/` |
 
-The supplied QR images are used unchanged. A recipient with the page or image URL can view them. CARD_DATA controls configuration; it is not an authentication system.
+All contact/payment fields in the JSON are intentionally part of the repository. `.env.local` is no longer read for card details.
 
-## Offline preview
+## Preview and checks
 
-Open `preview.html` directly, without installing dependencies. To regenerate it after editing the configuration:
+`npm run preview:offline` regenerates `preview.html` from the same renderer as the Next.js app, without any environment variables.
 
-```bash
-npm run preview:offline
-```
+Run `npm run lint`, `npm run typecheck` and `npm run build` after installing dependencies. Full framework checks remain unverified in the packaging environment because npm access is unavailable. Data rendering, local paths, JavaScript syntax and interactive handlers were checked.
 
-The offline preview is generated from the same renderer and CSS as the Next.js page. It and its vCard are ignored by Git and excluded from the Vercel upload. You can always generate them locally when `.env.local` is available.
+## NFC
 
-## Validation
+Write the deployed HTTPS `/card` URL as a URL record using NFC Tools. Recipients tap the phone notification to open the contact card, with no app installation required.
 
-```bash
-npm run lint
-npm run typecheck
-npm run build
-```
+## Attribution
 
-Verified in the packaging environment: HTML structure, local image paths, configured destinations, English labels, saved contact name/title/email/phone, clipboard handler and QR dialog open/close. **Full Next.js lint, typecheck and production build have not been verified:** the environment could not download npm packages. Run the commands above after `npm ci`.
-
-## Template credit
-
-Original architecture and portfolio components: [Vũ Trần Quang Minh](https://github.com/vutranquangminh/vutranquangminh). The supplied template contains no license file; no new license is asserted for the original code.
+Original architecture and portfolio components by [Vũ Trần Quang Minh](https://github.com/vutranquangminh/vutranquangminh). No new license is asserted for the original code.
